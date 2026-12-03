@@ -121,7 +121,7 @@
                 <li class="side-nav-item {{ request()->routeIs('admin.enquiries.contact') ? 'active' : '' }}">
                     <a href="{{ route('admin.enquiries.contact') }}" class="side-nav-link">
                         <span class="menu-icon"><i class="ti ti-mail"></i></span>
-                        <span class="menu-text">Patient Enquiries</span>
+                        <span class="menu-text">Contact Enquiries</span>
                     </a>
                 </li>
 
@@ -132,12 +132,12 @@
                     </a>
                 </li>
 
-                <li class="side-nav-item {{ request()->routeIs('admin.enquiries.index') ? 'active' : '' }}">
+                {{-- <li class="side-nav-item {{ request()->routeIs('admin.enquiries.index') ? 'active' : '' }}">
                     <a href="{{ route('admin.enquiries.index') }}" class="side-nav-link">
                         <span class="menu-icon"><i class="ti ti-inbox"></i></span>
                         <span class="menu-text">All Enquiries</span>
                     </a>
-                </li>
+                </li> --}}
 
                 {{-- <li class="side-nav-title">Quick Links</li>
 

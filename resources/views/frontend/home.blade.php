@@ -171,8 +171,8 @@
     </section>
 
     <!-- =========================================================
-                    ABOUT US SECTION
-        ========================================================= -->
+                        ABOUT US SECTION
+            ========================================================= -->
 
     <section class="about-section">
         <div class="container">
@@ -190,9 +190,9 @@
                             <svg class="experience-svg" viewBox="0 0 160 160">
                                 <defs>
                                     <path id="experience-circle" d="M 80,80
-                                                                          m -60,0
-                                                                          a 60,60 0 1,1 120,0
-                                                                          a 60,60 0 1,1 -120,0" />
+                                                                              m -60,0
+                                                                              a 60,60 0 1,1 120,0
+                                                                              a 60,60 0 1,1 -120,0" />
                                 </defs>
 
                                 <text class="experience-text">
@@ -269,8 +269,8 @@
     </section>
 
     <!-- =========================================================
-                    TRAVEL EXPERIENCE SECTION
-        ========================================================= -->
+                        TRAVEL EXPERIENCE SECTION
+            ========================================================= -->
     <section class="travel-section">
         <div class="travel-background reveal-scale">
             <img src="{{ $homeSetting?->travel_bg_image_url ?? asset('frontend/images/travel-experience.jpg') }}"
@@ -494,8 +494,8 @@
         </div>
 
         <!-- =================================================
-                                                                WHY CHOOSE US
-                                                                ================================================== -->
+                                                                    WHY CHOOSE US
+                                                                    ================================================== -->
 
         <section class="why-choose-section">
             <div class="container">
@@ -810,8 +810,8 @@
         </div>
     </section>
     <!-- =========================================================
-                   SERVICES SECTION
-        ========================================================= -->
+                       SERVICES SECTION
+            ========================================================= -->
 
     <section class="services-section">
         <div class="container">
@@ -937,15 +937,15 @@
         </div>
     </section>
     <!-- =========================================================
-                MED VACATION ADVANTA
-        ========================================================= -->
+                    MED VACATION ADVANTA
+            ========================================================= -->
 
     <section class="advantage-section">
         <div class="container">
             <div class="advantage-wrapper">
                 <!-- =========================================
-                                                                   ADVANTAGE CONTENT
-                                                                ========================================== -->
+                                                                       ADVANTAGE CONTENT
+                                                                    ========================================== -->
 
                 <div class="advantage-content reveal-left">
                     <!-- Heading -->
@@ -1091,8 +1091,8 @@
                 </div>
 
                 <!-- =========================================
-                                                                   ADVANTAGE IMAGE
-                                                                ========================================== -->
+                                                                       ADVANTAGE IMAGE
+                                                                    ========================================== -->
 
                 <div class="advantage-image reveal-right">
                     <img src="{{ $homeSetting?->advantage_image_url ?? asset('frontend/images/advantage-doctor.jpg') }}"
@@ -1122,8 +1122,8 @@
     </section>
 
     <!-- =========================================================
-                TESTIMONIALS
-        ========================================================= -->
+                    TESTIMONIALS
+            ========================================================= -->
 
     <section class="testimonial-section">
         <div class="container">

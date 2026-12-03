@@ -36,7 +36,16 @@ class ContactController extends Controller
             }
         });
 
-        return back()->with('success', 'Thank you for contacting Med Vacation. Our team will get back to you shortly.');
+        $successMessage = 'Thank you for contacting Med Vacation. Our team will get back to you shortly.';
+
+        if ($request->expectsJson() || $request->ajax()) {
+            return response()->json([
+                'status'  => 'success',
+                'message' => $successMessage,
+            ]);
+        }
+
+        return back()->with('success', $successMessage);
     }
 
     public function index()

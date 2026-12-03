@@ -10,7 +10,7 @@
             class="page-title-head d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4">
             <div>
                 <h4 class="fw-bold mb-1">Med Vacation Dashboard</h4>
-                <p class="text-muted mb-0">Overview of patient enquiries and website content</p>
+                <p class="text-muted mb-0">Overview of Contact enquiries and website content</p>
             </div>
             <ol class="breadcrumb m-0 py-0">
                 <li class="breadcrumb-item">Admin</li>
@@ -20,7 +20,7 @@
 
         <!-- Stat Cards -->
         <div class="row g-3 mb-4 mt-2">
-            <!-- Total Patient Enquiries -->
+            <!-- Total Contact Enquiries -->
             <div class="col-xl-3 col-md-6">
                 <div class="card iraaya-stat-card h-60">
                     <a href="{{ route('admin.enquiries.contact') }}">
@@ -28,7 +28,7 @@
                             <div class="iraaya-stat-icon">
                                 <i class="ti ti-mail"></i>
                             </div>
-                            <p class="small text-uppercase fw-semibold stat-label mb-1 opacity-75">Patient Enquiries</p>
+                            <p class="small text-uppercase fw-semibold stat-label mb-1 opacity-75">Contact Enquiries</p>
                             <h2 class="fw-bold mb-1">{{ $totalEnquiries ?? 0 }}</h2>
                             <p class="mb-0 opacity-75">Total consultation requests</p>
                         </div>
@@ -85,12 +85,12 @@
             </div>
         </div>
 
-        <!-- Recent Patient Enquiries Table -->
+        <!-- Recent Contact Enquiries Table -->
         <div class="card border-0 shadow-sm rounded-4 admin-table-card mb-4">
             <div
                 class="card-header bg-white border-0 py-3 d-flex flex-column flex-sm-row align-items-start align-items-sm-center admin-card-header">
                 <div>
-                    <h5 class="mb-0 fw-semibold">Recent Patient Enquiries</h5>
+                    <h5 class="mb-0 fw-semibold">Recent Contact Enquiries</h5>
                     <small class="text-muted">Latest consultation requests submitted on the website</small>
                 </div>
                 <a href="{{ route('admin.enquiries.contact') }}" class="ms-sm-auto small fw-semibold text-decoration-none"
@@ -136,7 +136,7 @@
                                 <tr>
                                     <td colspan="7" class="text-center py-4 text-muted">
                                         <i class="ti ti-inbox fs-24 d-block mb-1 opacity-50"></i>
-                                        No patient enquiries received yet.
+                                        No Contact enquiries received yet.
                                     </td>
                                 </tr>
                             @endforelse
