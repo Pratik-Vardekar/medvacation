@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\AboutFounder;
 use App\Models\AboutPage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class AboutPageController extends Controller
 {
@@ -26,9 +25,26 @@ class AboutPageController extends Controller
                 'about_subtitle' => 'ABOUT MED VACATION',
                 'main_title' => 'Connecting the World to <span>India\'s Healthcare Excellence.</span>',
                 'about_image' => 'frontend/images/about-pg.jpg',
-                'about_description_1' => 'MED VACATION is a Medical Value Tourism company dedicated to connecting international patients with India\'s exceptional doctors, hospitals, and healthcare facilities.',
-                'about_description_2' => 'We combine India\'s medical expertise with global patient needs to deliver world-class treatments at the most affordable prices, while ensuring a seamless and personalized healthcare journey.',
-                'about_description_3' => 'From identifying the right medical specialists and healthcare facilities to coordinating the patient\'s journey, our focus is to make medical travel simple, reliable, and comfortable.',
+                'home_about_image' => 'frontend/images/about-globe.png',
+                'experience_years' => '+',
+                'experience_badge_text' => 'EXPERIENCE · 10+ YEARS OF TRUSTED EXPERIENCE · 10+ YEARS OF TRUSTED',
+                'about_btn_text' => 'Explore More',
+                'about_btn_link' => route('about'),
+                'about_description_1' => "MED VACATION is a leading medical tourism company linking global patients with India's premier medical facilities and specialists. We provide bespoke healthcare solutions, seamlessly integrating top-notch medical care with exceptional travel experiences.",
+                'about_description_2' => "We combine India's medical expertise with global patient needs to deliver world-class treatments at the most affordable prices, while ensuring a seamless and personalized healthcare journey.",
+                'about_description_3' => "From identifying the right medical specialists and healthcare facilities to coordinating the patient's journey, our focus is to make medical travel simple, reliable, and comfortable.",
+                'stat_1_number' => '300',
+                'stat_1_suffix' => '+',
+                'stat_1_label' => 'Top Hospitals',
+                'stat_2_number' => '300',
+                'stat_2_suffix' => '+',
+                'stat_2_label' => 'Specialist Doctors',
+                'stat_3_number' => '120',
+                'stat_3_suffix' => '+',
+                'stat_3_label' => 'Medical Treatments',
+                'stat_4_number' => '98',
+                'stat_4_suffix' => '%',
+                'stat_4_label' => 'Patient Satisfaction',
                 'purpose_subtitle' => 'OUR PURPOSE',
                 'purpose_title' => 'Vision & <span>Mission</span>',
                 'vision' => "To be India's leading Medical Value Tourism company, connecting the world to the country's exceptional doctors and healthcare facilities.\n\nWe aim to combine India's medical expertise with global patient needs, delivering world-class treatments at the most affordable prices.",
@@ -52,7 +68,6 @@ class AboutPageController extends Controller
 
             $about->load('founders');
         } elseif ($about->founders->isEmpty()) {
-            // If about page exists but no founders yet, populate initial leadership
             $defaultFounders = [
                 ['name' => 'Swati Lodha', 'designation' => 'Vice President', 'image' => 'frontend/images/profile/swati.webp', 'sort_order' => 1],
                 ['name' => 'Anita Bajaj', 'designation' => 'Chief Coordinator Global Sales', 'image' => 'frontend/images/profile/anita.webp', 'sort_order' => 2],
@@ -87,9 +102,29 @@ class AboutPageController extends Controller
             'about_subtitle' => 'nullable|string|max:255',
             'main_title' => 'nullable|string|max:255',
             'about_image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
+            'home_about_image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif|max:5120',
             'about_description_1' => 'nullable|string',
             'about_description_2' => 'nullable|string',
             'about_description_3' => 'nullable|string',
+            'experience_years' => 'nullable|string|max:50',
+            'experience_badge_text' => 'nullable|string|max:255',
+            'about_btn_text' => 'nullable|string|max:100',
+            'about_btn_link' => 'nullable|string|max:255',
+
+            // Homepage Stats Section
+            'stat_1_number' => 'nullable|string|max:50',
+            'stat_1_suffix' => 'nullable|string|max:20',
+            'stat_1_label' => 'nullable|string|max:100',
+            'stat_2_number' => 'nullable|string|max:50',
+            'stat_2_suffix' => 'nullable|string|max:20',
+            'stat_2_label' => 'nullable|string|max:100',
+            'stat_3_number' => 'nullable|string|max:50',
+            'stat_3_suffix' => 'nullable|string|max:20',
+            'stat_3_label' => 'nullable|string|max:100',
+            'stat_4_number' => 'nullable|string|max:50',
+            'stat_4_suffix' => 'nullable|string|max:20',
+            'stat_4_label' => 'nullable|string|max:100',
+
             'purpose_subtitle' => 'nullable|string|max:255',
             'purpose_title' => 'nullable|string|max:255',
             'vision' => 'nullable|string',
@@ -107,6 +142,22 @@ class AboutPageController extends Controller
             'about_description_1',
             'about_description_2',
             'about_description_3',
+            'experience_years',
+            'experience_badge_text',
+            'about_btn_text',
+            'about_btn_link',
+            'stat_1_number',
+            'stat_1_suffix',
+            'stat_1_label',
+            'stat_2_number',
+            'stat_2_suffix',
+            'stat_2_label',
+            'stat_3_number',
+            'stat_3_suffix',
+            'stat_3_label',
+            'stat_4_number',
+            'stat_4_suffix',
+            'stat_4_label',
             'purpose_subtitle',
             'purpose_title',
             'vision',
@@ -126,13 +177,22 @@ class AboutPageController extends Controller
             @mkdir($rootUploadDir, 0777, true);
         }
 
-        // Section 1 Image Upload
+        // Section 1 Image Upload (About page main image)
         if ($request->hasFile('about_image')) {
             $image = $request->file('about_image');
             $imageName = time() . '_about.' . $image->getClientOriginalExtension();
             $image->move($uploadDir, $imageName);
             @copy($uploadDir . '/' . $imageName, $rootUploadDir . '/' . $imageName);
             $data['about_image'] = 'uploads/about/' . $imageName;
+        }
+
+        // Homepage About Globe/Feature Image Upload
+        if ($request->hasFile('home_about_image')) {
+            $image = $request->file('home_about_image');
+            $imageName = time() . '_home_globe.' . $image->getClientOriginalExtension();
+            $image->move($uploadDir, $imageName);
+            @copy($uploadDir . '/' . $imageName, $rootUploadDir . '/' . $imageName);
+            $data['home_about_image'] = 'uploads/about/' . $imageName;
         }
 
         if ($about->exists) {
@@ -166,46 +226,76 @@ class AboutPageController extends Controller
             }
         }
 
-        // Add New Founders
+        // Handle Add New Founders (array from Add Team Member button)
         if ($request->has('new_founders') && is_array($request->new_founders)) {
-            foreach ($request->new_founders as $index => $newFounderData) {
-                if (!empty($newFounderData['name'])) {
-                    $newPayload = [
-                        'about_page_id' => $about->id,
-                        'name' => $newFounderData['name'],
-                        'designation' => $newFounderData['designation'] ?? null,
-                        'sort_order' => isset($newFounderData['sort_order']) ? (int) $newFounderData['sort_order'] : 0,
-                        'is_active' => true,
-                    ];
-
-                    if ($request->hasFile("new_founders.{$index}.image")) {
-                        $nImage = $request->file("new_founders.{$index}.image");
-                        $nImageName = time() . '_founder_new_' . $index . '.' . $nImage->getClientOriginalExtension();
-                        $nImage->move($uploadDir, $nImageName);
-                        @copy($uploadDir . '/' . $nImageName, $rootUploadDir . '/' . $nImageName);
-                        $newPayload['image'] = 'uploads/about/' . $nImageName;
-                    }
-
-                    AboutFounder::create($newPayload);
+            foreach ($request->new_founders as $idx => $founderData) {
+                $name = trim($founderData['name'] ?? '');
+                if ($name === '') {
+                    continue;
                 }
+
+                $newFounderData = [
+                    'name' => $name,
+                    'designation' => $founderData['designation'] ?? null,
+                    'sort_order' => isset($founderData['sort_order']) ? (int) $founderData['sort_order'] : 0,
+                    'is_active' => true,
+                ];
+
+                if ($request->hasFile("new_founders.{$idx}.image")) {
+                    $fImage = $request->file("new_founders.{$idx}.image");
+                    $fImageName = time() . '_founder_new_' . $idx . '_' . uniqid() . '.' . $fImage->getClientOriginalExtension();
+                    $fImage->move($uploadDir, $fImageName);
+                    @copy($uploadDir . '/' . $fImageName, $rootUploadDir . '/' . $fImageName);
+                    $newFounderData['image'] = 'uploads/about/' . $fImageName;
+                }
+
+                $about->founders()->create($newFounderData);
             }
         }
 
-        return redirect()->back()->with('success', 'About Page & Leadership updated successfully!');
+        // Legacy fallback for single new_founder_name field
+        if ($request->filled('new_founder_name')) {
+            $newFounderData = [
+                'name' => $request->new_founder_name,
+                'designation' => $request->new_founder_designation,
+                'sort_order' => (int) ($request->new_founder_sort_order ?? 0),
+                'is_active' => true,
+            ];
+
+            if ($request->hasFile('new_founder_image')) {
+                $fImage = $request->file('new_founder_image');
+                $fImageName = time() . '_founder_new.' . $fImage->getClientOriginalExtension();
+                $fImage->move($uploadDir, $fImageName);
+                @copy($uploadDir . '/' . $fImageName, $rootUploadDir . '/' . $fImageName);
+                $newFounderData['image'] = 'uploads/about/' . $fImageName;
+            }
+
+            $about->founders()->create($newFounderData);
+        }
+
+        return redirect()->route('admin.about.edit')
+            ->with('active_tab', $request->input('active_tab', 'section1'))
+            ->with('success', 'About Page and Section settings updated successfully.');
     }
 
     /**
-     * Delete an individual founder.
+     * Delete a founder.
      */
-    public function deleteFounder($id)
+    public function destroyFounder($id)
     {
         $founder = AboutFounder::findOrFail($id);
         $founder->delete();
 
-        if (request()->wantsJson()) {
-            return response()->json(['success' => true, 'message' => 'Founder deleted successfully']);
-        }
+        return redirect()->route('admin.about.edit')
+            ->with('active_tab', 'section3')
+            ->with('success', 'Founder member removed successfully.');
+    }
 
-        return redirect()->back()->with('success', 'Founder removed successfully.');
+    /**
+     * Alias matching web.php route definition if called as deleteFounder.
+     */
+    public function deleteFounder($id)
+    {
+        return $this->destroyFounder($id);
     }
 }

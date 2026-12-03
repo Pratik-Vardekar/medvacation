@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\AboutPageController;
+use App\Http\Controllers\Admin\AffiliationController;
+use App\Http\Controllers\Admin\CareerController;
 use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactDetailController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\FeatureCardController;
+use App\Http\Controllers\Admin\HomeSectionController;
 use App\Http\Controllers\Admin\RegistrationController as AdminRegistrationController;
 use App\Http\Controllers\Admin\PropertySectionController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Frontend\FrontendController;
@@ -93,12 +98,35 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::get('/features', [FeatureCardController::class, 'index'])
             ->name('features.index');
 
+        Route::get('/features/create', [FeatureCardController::class, 'create'])
+            ->name('features.create');
+
+        Route::post('/features/store', [FeatureCardController::class, 'store'])
+            ->name('features.store');
+
         Route::get('/features/{id}/edit', [FeatureCardController::class, 'edit'])
             ->name('features.edit');
 
         Route::post('/features/{id}/update', [FeatureCardController::class, 'update'])
             ->name('features.update');
+
+        Route::delete('/features/{id}', [FeatureCardController::class, 'destroy'])
+            ->name('features.destroy');
         Route::resource('testimonials', TestimonialController::class);
+        Route::resource('services', ServiceController::class);
+        Route::resource('affiliations', AffiliationController::class);
+        Route::resource('faqs', FaqController::class);
+
+        // Homepage Sections Admin
+        Route::get('/home-sections/edit', [HomeSectionController::class, 'edit'])
+            ->name('home-sections.edit');
+        Route::post('/home-sections/update', [HomeSectionController::class, 'update'])
+            ->name('home-sections.update');
+        Route::post('/home-sections/items/store', [HomeSectionController::class, 'storeItem'])
+            ->name('home-sections.items.store');
+        Route::delete('/home-sections/items/{id}', [HomeSectionController::class, 'destroyItem'])
+            ->name('home-sections.items.destroy');
+
         // About Page Admin
         Route::get('/about/edit', [AboutPageController::class, 'edit'])
             ->name('about.edit');
@@ -108,6 +136,19 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
         Route::delete('/about/founder/{id}', [AboutPageController::class, 'deleteFounder'])
             ->name('about.founder.delete');
+
+        // Careers Page Admin
+        Route::get('/careers', [CareerController::class, 'edit'])
+            ->name('careers.edit');
+        Route::post('/careers/page', [CareerController::class, 'updatePage'])
+            ->name('careers.page.update');
+        Route::post('/careers/items', [CareerController::class, 'storeItem'])
+            ->name('careers.items.store');
+        Route::put('/careers/items/{id}', [CareerController::class, 'updateItem'])
+            ->name('careers.items.update');
+        Route::delete('/careers/items/{id}', [CareerController::class, 'destroyItem'])
+            ->name('careers.items.destroy');
+
         Route::get(
             '/property-section/edit',
             [PropertySectionController::class, 'edit']

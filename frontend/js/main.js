@@ -379,56 +379,56 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 // Counter
 document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll(".counter");
+    const counters = document.querySelectorAll(".counter");
 
-  const animateCounter = (counter) => {
-    const target = parseInt(counter.dataset.target);
-    const suffix = counter.dataset.suffix || "";
-    const duration = 1800;
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.dataset.target);
+        const suffix = counter.dataset.suffix || "";
+        const duration = 1800;
 
-    let startTime = null;
+        let startTime = null;
 
-    const easeOut = (t) => {
-      return 1 - Math.pow(1 - t, 3);
-    };
+        const easeOut = (t) => {
+            return 1 - Math.pow(1 - t, 3);
+        };
 
-    const updateCounter = (currentTime) => {
-      if (!startTime) startTime = currentTime;
+        const updateCounter = (currentTime) => {
+            if (!startTime) startTime = currentTime;
 
-      const progress = Math.min(
-        (currentTime - startTime) / duration,
-        1
-      );
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
 
-      const value = Math.floor(easeOut(progress) * target);
+            const value = Math.floor(easeOut(progress) * target);
 
-      counter.textContent = value + suffix;
+            counter.textContent = value + suffix;
 
-      if (progress < 1) {
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target + suffix;
+            }
+        };
+
         requestAnimationFrame(updateCounter);
-      } else {
-        counter.textContent = target + suffix;
-      }
     };
 
-    requestAnimationFrame(updateCounter);
-  };
-
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          observer.unobserve(entry.target);
+    const observer = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.4
         }
-      });
-    },
-    {
-      threshold: 0.4
-    }
-  );
+    );
 
-  counters.forEach((counter) => observer.observe(counter));
+    counters.forEach((counter) => observer.observe(counter));
 });
 
 /* =========================================================
@@ -744,4 +744,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+});
+
+/* =========================================================
+   HERO BANNER SLIDER
+========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
+    const heroSlider = document.querySelector(".hero-slider");
+    if (heroSlider && typeof Swiper !== "undefined") {
+        new Swiper(heroSlider, {
+            loop: true,
+            speed: 1200,
+            autoplay: {
+                delay: 4500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
+            effect: "fade",
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+    }
 });

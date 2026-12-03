@@ -36,7 +36,7 @@
 
 
 
-                    <div class="col-md-6">
+                    {{-- <div class="col-md-6">
                         <label class="form-label">Change Image</label>
                         <small class="text-muted d-block mb-2">
                             Recommended Size: 120 × 120 px
@@ -66,7 +66,7 @@
                             </div>
                         @endif
 
-                    </div>
+                    </div> --}}
 
                     <div class="col-md-12">
                         <label class="form-label">Message</label>

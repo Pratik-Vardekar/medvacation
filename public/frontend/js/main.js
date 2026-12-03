@@ -745,3 +745,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+
+/* =========================================================
+   HERO BANNER SLIDER
+========================================================= */
+document.addEventListener("DOMContentLoaded", function () {
+    const heroSlider = document.querySelector(".hero-slider");
+    if (heroSlider && typeof Swiper !== "undefined") {
+        new Swiper(heroSlider, {
+            loop: true,
+            speed: 1200,
+            autoplay: {
+                delay: 4500,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true
+            },
+            effect: "fade",
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+    }
+});

@@ -8,7 +8,7 @@
 
         <div class="page-title-head d-flex align-items-center">
 
-            <div class="flex-grow-1">
+            <div class="flex-grow-1 p-4">
                 <h4 class="page-main-title m-0">
                     Testimonials
                 </h4>
@@ -41,7 +41,6 @@
 
                             <tr>
                                 <th>ID</th>
-                                <th>Image</th>
                                 <th>Name</th>
                                 <th>Location</th>
                                 <th>Message</th>
@@ -57,20 +56,6 @@
 
                                     <td>
                                         {{ $testimonial->id }}
-                                    </td>
-
-                                    <td>
-
-                                        @if ($testimonial->image)
-                                            <img src="{{ $testimonial->image_url }}" width="70" height="70"
-                                                style="object-fit:cover;border-radius:10px;"
-                                                onerror="this.onerror=null; this.src='{{ asset('frontend/images/profile/user.jpg') }}';">
-                                        @else
-                                            <span class="text-muted">
-                                                No Image
-                                            </span>
-                                        @endif
-
                                     </td>
 
                                     <td>

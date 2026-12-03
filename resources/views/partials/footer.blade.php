@@ -1,37 +1,49 @@
+@php
+    $footerLogoUrl = $contactDetail?->footer_logo_url ?? asset('frontend/images/logo-white.png');
+    $socialLinks = $contactDetail
+        ? $contactDetail->social_links
+        : [
+            [
+                'url' => 'https://www.linkedin.com/company/medvaction-llp/',
+                'label' => 'LinkedIn',
+                'icon' => 'fa-brands fa-linkedin-in',
+            ],
+        ];
+    $newsletterTitle = !empty($contactDetail?->newsletter_title)
+        ? $contactDetail->newsletter_title
+        : 'Subscribe to our newsletter';
+    $footerPhones = $contactDetail ? $contactDetail->footer_phone_list : ['+91 7208605067', '+91 7021562437'];
+    $footerEmails = $contactDetail ? $contactDetail->footer_email_list : ['info@medvacations.care'];
+    $footerAddress = $contactDetail ? $contactDetail->resolved_footer_address : "Mumbai, India\nIndia";
+@endphp
+
 <footer class="site-footer">
     <div class="container">
         <!-- FOOTER MAIN -->
         <div class="footer-main">
             <!-- BRAND -->
             <div class="footer-brand reveal-left">
-                <a href="#" class="footer-logo">
-                    <img src="{{ asset('frontend/images/logo-white.png') }}" alt="Med Vacation" />
+                <a href="{{ route('home') }}" class="footer-logo">
+                    <img src="{{ $footerLogoUrl }}" alt="Med Vacation" />
                 </a>
 
-                <div class="footer-social reveal-up reveal-delay-1">
-                    <a href="https://www.linkedin.com/company/medvaction-llp/" target="_blank" aria-label="linkedin">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-                    <!--<a href="#" aria-label="X">-->
-                    <!--    <i class="fa-brands fa-x-twitter"></i>-->
-                    <!--</a>-->
-
-                    <!--<a href="#" aria-label="Instagram">-->
-                    <!--    <i class="fa-brands fa-instagram"></i>-->
-                    <!--</a>-->
-
-                    <!--<a href="#" aria-label="YouTube">-->
-                    <!--    <i class="fa-brands fa-youtube"></i>-->
-                    <!--</a>-->
-                </div>
+                @if (!empty($socialLinks))
+                    <div class="footer-social reveal-up reveal-delay-1">
+                        @foreach ($socialLinks as $social)
+                            <a href="{{ $social['url'] }}" target="_blank" rel="noopener noreferrer"
+                                aria-label="{{ $social['label'] }}">
+                                <i class="{{ $social['icon'] }}"></i>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
 
             <!-- NEWSLETTER + CONTACT -->
             <div class="footer-middle reveal-up reveal-delay-1">
                 <!-- Newsletter -->
                 <div class="footer-newsletter">
-                    <h3>Subscribe to our newsletter</h3>
+                    <h3>{{ $newsletterTitle }}</h3>
 
                     <form class="newsletter-form" action="{{ route('newsletter.subscribe') }}" method="POST"
                         id="newsletterForm">
@@ -71,32 +83,38 @@
 
                     <div class="footer-contact-grid">
                         <div class="footer-contact-details">
-                            <a href="tel:+917208605067">
-                                <i class="fa-solid fa-phone"></i>
-                                <span>+91 7208605067</span>
-                            </a>
+                            @foreach ($footerPhones as $phoneIndex => $phoneNumber)
+                                @php
+                                    $telHref = preg_replace('/[^+\d]/', '', $phoneNumber);
+                                @endphp
+                                @if ($phoneIndex > 0)
+                                    <span class="contact-separator"> | </span>
+                                @endif
+                                <a href="tel:{{ $telHref }}">
+                                    @if ($phoneIndex === 0)
+                                        <i class="fa-solid fa-phone"></i>
+                                    @endif
+                                    <span>{{ $phoneNumber }}</span>
+                                </a>
+                            @endforeach
 
-                            <span class="contact-separator"> | </span>
-
-                            <a href="tel:+917021562437">
-                                <span>+91 7021562437</span>
-                            </a>
-
-                            <a href="mailto:info@medvacations.care">
-                                <i class="fa-solid fa-envelope"></i>
-                                <span>info@medvacations.care</span>
-                            </a>
+                            @foreach ($footerEmails as $emailAddress)
+                                <a href="mailto:{{ $emailAddress }}">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span>{{ $emailAddress }}</span>
+                                </a>
+                            @endforeach
                         </div>
 
-                        <div class="footer-location">
-                            <i class="fa-solid fa-location-dot"></i>
+                        @if (!empty($footerAddress))
+                            <div class="footer-location">
+                                <i class="fa-solid fa-location-dot"></i>
 
-                            <span>
-                                Mumbai, India
-                                <br />
-                                India
-                            </span>
-                        </div>
+                                <span>
+                                    {!! nl2br(e($footerAddress)) !!}
+                                </span>
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -153,7 +171,7 @@
     <div class="footer-bottom">
         <p>
             Copyright © 2026 Med Vacation. All rights reserved. Designed by
-            <a href="#">Goyal Infotech</a>
+            <a href="https://goyalinfotech.com/">Goyal Infotech</a>
         </p>
     </div>
 

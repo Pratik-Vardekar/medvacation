@@ -4,8 +4,9 @@
             <div class="logo-topbar">
                 <a href="{{ route('dashboard') }}" class="logo-light">
                     <span class="logo-lg">
-                        <img src="{{ asset('assets/images/light-new-logo.png') }}" alt="Med Vacation"
-                            style="max-height:36px;" />
+                        <img src="{{ asset('frontend/images/logo-white.png') }}" alt="Med Vacation"
+                            style="max-height:36px;"
+                            onerror="this.onerror=null; this.src='{{ asset('frontend/images/logo.png') }}';" />
                     </span>
                     <span class="logo-sm">
                         <img src="{{ asset('frontend/images/favicon.png') }}" alt="Med Vacation" />
@@ -13,8 +14,9 @@
                 </a>
                 <a href="{{ route('dashboard') }}" class="logo-dark">
                     <span class="logo-lg">
-                        <img src="{{ asset('assets/images/light-new-logo.png') }}" alt="Med Vacation"
-                            style="max-height:36px;" />
+                        <img src="{{ asset('frontend/images/logo-white.png') }}" alt="Med Vacation"
+                            style="max-height:36px;"
+                            onerror="this.onerror=null; this.src='{{ asset('frontend/images/logo.png') }}';" />
                     </span>
                     <span class="logo-sm">
                         <img src="{{ asset('frontend/images/favicon.png') }}" alt="Med Vacation" />
@@ -68,7 +70,7 @@
                             <a href="#" class="dropdown-item fw-semibold text-danger"
                                 onclick="event.preventDefault(); this.closest('form').submit();">
                                 <i class="ti ti-logout me-1 fs-lg align-middle"></i>
-                                <span class="align-middle">Log Out</span>
+                                <span class="align-middle text-danger">Log Out</span>
                             </a>
                         </form>
                     </div>

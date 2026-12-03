@@ -54,6 +54,20 @@
               support, our team is ready to assist you.
             </p>
 
+            @php
+              $contactAddress = trim((string) ($contactDetail?->address ?? '')) !== '' ? $contactDetail->address : 'India';
+              $contactPhones = $contactDetail && !empty($contactDetail->phone_list) ? $contactDetail->phone_list : ['+91 72086 05067'];
+              $contactEmails = $contactDetail
+                  ? array_values(array_filter([$contactDetail->email, $contactDetail->secondary_email]))
+                  : ['info@medvacation.care'];
+              if (empty($contactEmails)) {
+                  $contactEmails = ['info@medvacation.care'];
+              }
+              $primaryPhone = $contactPhones[0];
+              $primaryTel = preg_replace('/[^+\d]/', '', $primaryPhone);
+              $waDigits = preg_replace('/\D/', '', $primaryPhone);
+            @endphp
+
             <!-- ADDRESS -->
 
             <div class="contact-info-item reveal-up">
@@ -64,7 +78,7 @@
               <div>
                 <span>Our Office</span>
 
-                <p>India</p>
+                <p>{!! nl2br(e($contactAddress)) !!}</p>
               </div>
             </div>
 
@@ -79,7 +93,12 @@
                 <span>Call Us</span>
 
                 <p>
-                  <a href="tel:+917208605067"> +91 72086 05067 </a>
+                  @foreach ($contactPhones as $idx => $phoneNum)
+                    @if ($idx > 0)
+                      <br>
+                    @endif
+                    <a href="tel:{{ preg_replace('/[^+\d]/', '', $phoneNum) }}">{{ $phoneNum }}</a>
+                  @endforeach
                 </p>
               </div>
             </div>
@@ -95,9 +114,12 @@
                 <span>Email Us</span>
 
                 <p>
-                  <a href="mailto:info@medvacation.care">
-                    info@medvacation.care
-                  </a>
+                  @foreach ($contactEmails as $idx => $emailAddr)
+                    @if ($idx > 0)
+                      <br>
+                    @endif
+                    <a href="mailto:{{ $emailAddr }}">{{ $emailAddr }}</a>
+                  @endforeach
                 </p>
               </div>
             </div>
@@ -113,7 +135,7 @@
                 <span>WhatsApp</span>
 
                 <p>
-                  <a href="https://wa.me/+917208605067" target="_blank">
+                  <a href="https://wa.me/{{ $waDigits }}" target="_blank" rel="noopener noreferrer">
                     Chat With Our Team
                   </a>
                 </p>
@@ -277,14 +299,15 @@
           </p>
 
           <div class="contact-help-buttons">
-            <a href="tel:+917208605067" class="contact-btn primary">
+            <a href="tel:{{ $primaryTel }}" class="contact-btn primary">
               <i class="fa-solid fa-phone"></i>
               Call Us
             </a>
 
             <a
-              href="https://wa.me/917208605067"
+              href="https://wa.me/{{ $waDigits }}"
               target="_blank"
+              rel="noopener noreferrer"
               class="contact-btn secondary"
             >
               <i class="fa-brands fa-whatsapp"></i>

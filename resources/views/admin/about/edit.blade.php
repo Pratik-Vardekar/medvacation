@@ -14,7 +14,7 @@
                 <p class="text-muted mb-0">Manage content, vision & mission, leadership team, and SEO for Med Vacation's
                     About page</p>
             </div>
-            <div class="d-flex align-items-center gap-2 mt-3 mt-md-0">
+            <div class="d-flex align-items-center gap-2 mt-3 mt-md-0 p-4">
                 <a href="{{ route('about') }}" target="_blank" class="btn btn-outline-info">
                     <i class="ti ti-external-link me-1"></i> View Live Page
                 </a>
@@ -44,33 +44,36 @@
             </div>
         @endif
 
+        @php
+            $activeTab = session('active_tab', request('tab', 'section1'));
+        @endphp
+
         <form action="{{ route('admin.about.update') }}" method="POST" enctype="multipart/form-data" id="aboutPageForm">
             @csrf
+            <input type="hidden" name="active_tab" id="about_active_tab" value="{{ $activeTab }}">
 
             <!-- Navigation Tabs -->
-            <ul class="nav nav-pills nav-justified bg-white rounded shadow-sm p-2 mb-4" id="aboutTabs" role="tablist">
+            <ul class="nav nav-pills flex-wrap nav-justified bg-white rounded shadow-sm p-2 mb-4 gap-1" id="aboutTabs"
+                role="tablist">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active fw-semibold" id="tab-section1-btn" data-bs-toggle="pill"
-                        data-bs-target="#tab-section1" type="button" role="tab">
+                    <button class="nav-link {{ $activeTab === 'section1' ? 'active' : '' }} fw-semibold"
+                        id="tab-section1-btn" data-tab-name="section1" data-bs-toggle="pill" data-bs-target="#tab-section1"
+                        type="button" role="tab">
                         <i class="ti ti-info-circle me-1"></i> Section 1: About Med Vacation
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-semibold" id="tab-section2-btn" data-bs-toggle="pill"
-                        data-bs-target="#tab-section2" type="button" role="tab">
+                    <button class="nav-link {{ $activeTab === 'section2' ? 'active' : '' }} fw-semibold"
+                        id="tab-section2-btn" data-tab-name="section2" data-bs-toggle="pill" data-bs-target="#tab-section2"
+                        type="button" role="tab">
                         <i class="ti ti-target me-1"></i> Section 2: Vision & Mission
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-semibold" id="tab-section3-btn" data-bs-toggle="pill"
-                        data-bs-target="#tab-section3" type="button" role="tab">
-                        <i class="ti ti-users me-1"></i> Section 3: Leadership & Founders
-                    </button>
-                </li>
-                <li class="nav-item" role="presentation">
-                    <button class="nav-link fw-semibold" id="tab-seo-btn" data-bs-toggle="pill" data-bs-target="#tab-seo"
+                    <button class="nav-link {{ $activeTab === 'section3' ? 'active' : '' }} fw-semibold"
+                        id="tab-section3-btn" data-tab-name="section3" data-bs-toggle="pill" data-bs-target="#tab-section3"
                         type="button" role="tab">
-                        <i class="ti ti-seo me-1"></i> SEO Settings
+                        <i class="ti ti-users me-1"></i> Section 3: Leadership & Founders
                     </button>
                 </li>
             </ul>
@@ -78,9 +81,10 @@
             <div class="tab-content" id="aboutTabsContent">
 
                 <!-- ==========================================
-                         TAB 1: ABOUT MED VACATION
-                         ========================================== -->
-                <div class="tab-pane fade show active" id="tab-section1" role="tabpanel">
+                                                                                 TAB 1: ABOUT MED VACATION
+                                                                                 ========================================== -->
+                <div class="tab-pane fade {{ $activeTab === 'section1' ? 'show active' : '' }}" id="tab-section1"
+                    role="tabpanel">
                     <div class="card shadow-sm border-0 mb-4">
                         <div class="card-header bg-white py-3 border-bottom">
                             <h5 class="card-title mb-0 fw-bold text-primary">
@@ -155,9 +159,10 @@
                 </div>
 
                 <!-- ==========================================
-                         TAB 2: VISION & MISSION
-                         ========================================== -->
-                <div class="tab-pane fade" id="tab-section2" role="tabpanel">
+                                         TAB 2: VISION & MISSION
+                                         ========================================== -->
+                <div class="tab-pane fade {{ $activeTab === 'section2' ? 'show active' : '' }}" id="tab-section2"
+                    role="tabpanel">
                     <div class="card shadow-sm border-0 mb-4">
                         <div class="card-header bg-white py-3 border-bottom">
                             <h5 class="card-title mb-0 fw-bold text-primary">
@@ -207,7 +212,8 @@
                                         <label class="form-label fw-semibold">Mission Statement / Objectives</label>
                                         <textarea name="mission" class="form-control" rows="8"
                                             placeholder="List core mission points (bullet points supported)...">{{ old('mission', $about->mission ?? '') }}</textarea>
-                                        <small class="text-muted d-block mt-2">Start lines with • or - to format bulleted
+                                        <small class="text-muted d-block mt-2">Start lines with • or - to format
+                                            bulleted
                                             lists cleanly.</small>
                                     </div>
                                 </div>
@@ -217,9 +223,10 @@
                 </div>
 
                 <!-- ==========================================
-                         TAB 3: LEADERSHIP & FOUNDERS
-                         ========================================== -->
-                <div class="tab-pane fade" id="tab-section3" role="tabpanel">
+                                                                                 TAB 3: LEADERSHIP & FOUNDERS
+                                            ========================================== -->
+                <div class="tab-pane fade {{ $activeTab === 'section3' ? 'show active' : '' }}" id="tab-section3"
+                    role="tabpanel">
                     <div class="card shadow-sm border-0 mb-4">
                         <div
                             class="card-header bg-white py-3 border-bottom d-flex align-items-center justify-content-between">
@@ -275,7 +282,8 @@
                                                             class="rounded-circle border"
                                                             style="width: 70px; height: 70px; object-fit: cover;">
                                                         <div class="flex-grow-1 overflow-hidden">
-                                                            <h6 class="mb-1 text-truncate fw-bold">{{ $founder->name }}
+                                                            <h6 class="mb-1 text-truncate fw-bold">
+                                                                {{ $founder->name }}
                                                             </h6>
                                                             <span
                                                                 class="badge bg-light text-dark text-truncate d-inline-block"
@@ -289,7 +297,8 @@
                                                     </div>
 
                                                     <div class="mb-2">
-                                                        <label class="form-label small fw-semibold mb-1">Full Name</label>
+                                                        <label class="form-label small fw-semibold mb-1">Full
+                                                            Name</label>
                                                         <input type="text" name="founders[{{ $founder->id }}][name]"
                                                             class="form-control form-control-sm"
                                                             value="{{ $founder->name }}" required>
@@ -329,7 +338,8 @@
                                 @else
                                     <div class="col-12" id="noFoundersMsg">
                                         <div class="alert alert-info py-3 text-center mb-0">
-                                            <i class="ti ti-info-circle me-1"></i> No team members configured yet. Click
+                                            <i class="ti ti-info-circle me-1"></i> No team members configured yet.
+                                            Click
                                             "Add Team Member" above to add leadership profiles.
                                         </div>
                                     </div>
@@ -344,9 +354,10 @@
                 </div>
 
                 <!-- ==========================================
-                         TAB 4: SEO SETTINGS
-                         ========================================== -->
-                <div class="tab-pane fade" id="tab-seo" role="tabpanel">
+                                                                                 TAB 4: SEO SETTINGS
+                                                                                 ========================================== -->
+                <div class="tab-pane fade {{ $activeTab === 'seo' ? 'show active' : '' }}" id="tab-seo"
+                    role="tabpanel">
                     <div class="card shadow-sm border-0 mb-4">
                         <div class="card-header bg-white py-3 border-bottom">
                             <h5 class="card-title mb-0 fw-bold text-primary">
@@ -405,6 +416,12 @@
     </div>
 
     <script>
+        document.querySelectorAll('#aboutTabs button[data-tab-name]').forEach(function(btn) {
+            btn.addEventListener('shown.bs.tab', function() {
+                document.getElementById('about_active_tab').value = this.getAttribute('data-tab-name');
+            });
+        });
+
         // Live image preview helper
         function previewImage(event, previewId) {
             const file = event.target.files[0];

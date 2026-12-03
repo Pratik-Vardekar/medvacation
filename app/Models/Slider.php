@@ -16,6 +16,14 @@ class Slider extends Model
     protected $fillable = [
         'sr_no',
         'image',
+        'bg_image',
+        'title',
+        'subtitle',
+        'description',
+        'btn_text_1',
+        'btn_url_1',
+        'btn_text_2',
+        'btn_url_2',
     ];
 
     // Casts (optional but good practice)
@@ -24,33 +32,45 @@ class Slider extends Model
     ];
 
     /**
-     * Accessor for full image URL that handles both standard paths
-     * and legacy paths with 'public/' prefix gracefully.
+     * Shared path resolver handling standard, double-public, and root paths.
      */
-    public function getImageUrlAttribute()
+    private function resolveImageUrl(?string $value, string $default): string
     {
-        if (empty($this->image)) {
-            return asset('frontend/images/banner.jpg');
+        if (empty($value)) {
+            return asset($default);
         }
 
-        $raw = ltrim($this->image, '/');
+        $raw = ltrim($value, '/');
         $clean = preg_replace('#^public/#', '', $raw);
 
-        // 1. Direct match in public/ (e.g. public/uploads/sliders/...)
         if (file_exists(public_path($clean))) {
             return asset($clean);
         }
 
-        // 2. Double public folder (e.g. public/public/uploads/sliders/...)
         if (file_exists(public_path($raw))) {
             return asset($raw);
         }
 
-        // 3. Root directory match
         if (file_exists(base_path($clean))) {
             return asset($clean);
         }
 
         return asset($clean);
+    }
+
+    /**
+     * Accessor for full foreground banner image URL.
+     */
+    public function getImageUrlAttribute(): string
+    {
+        return $this->resolveImageUrl($this->image, 'frontend/images/banner.jpg');
+    }
+
+    /**
+     * Accessor for hero section background image URL.
+     */
+    public function getBgImageUrlAttribute(): string
+    {
+        return $this->resolveImageUrl($this->bg_image ?? null, 'frontend/images/banner-bg.jpg');
     }
 }

@@ -4,45 +4,38 @@
 
 @section('content')
 
-<div class="container-fluid">
+    <div class="container-fluid">
 
-    <div class="card">
+        <div class="card">
 
-        <div class="card-header">
-            <h4 class="card-title">
-                Add Testimonial
-            </h4>
-        </div>
+            <div class="card-header">
+                <h4 class="card-title">
+                    Add Testimonial
+                </h4>
+            </div>
 
-        <div class="card-body">
+            <div class="card-body">
 
-            <form method="POST"
-                  action="{{ route('admin.testimonials.store') }}"
-                  enctype="multipart/form-data"
-                  class="row g-3">
+                <form method="POST" action="{{ route('admin.testimonials.store') }}" enctype="multipart/form-data"
+                    class="row g-3">
 
-                @csrf
+                    @csrf
 
-                <div class="col-md-6">
-                    <label class="form-label">Name</label>
+                    <div class="col-md-6">
+                        <label class="form-label">Name</label>
 
-                    <input type="text"
-                           name="name"
-                           class="form-control"
-                           required>
-                </div>
+                        <input type="text" name="name" class="form-control" required>
+                    </div>
 
-                <div class="col-md-6">
-                    <label class="form-label">Location</label>
+                    <div class="col-md-6">
+                        <label class="form-label">Location</label>
 
-                    <input type="text"
-                           name="location"
-                           class="form-control">
-                </div>
+                        <input type="text" name="location" class="form-control">
+                    </div>
 
-               
 
-                <div class="col-md-6">
+
+                    {{-- <div class="col-md-6">
                     <label class="form-label">Image</label>
   <small class="text-muted d-block mb-2">
         Recommended Size: 120 × 120 px
@@ -60,57 +53,51 @@
                     <img id="preview-image"
                          width="100"
                          style="display:none;border-radius:10px;">
-                </div>
+                </div> --}}
 
-                <div class="col-md-12">
-                    <label class="form-label">Message</label>
+                    <div class="col-md-12">
+                        <label class="form-label">Message</label>
 
-                    <textarea name="message"
-                              class="form-control"
-                              rows="5"
-                              required></textarea>
-                </div>
+                        <textarea name="message" class="form-control" rows="5" required></textarea>
+                    </div>
 
-                <div class="col-12 d-flex justify-content-between">
+                    <div class="col-12 d-flex justify-content-between">
 
-                    <a href="{{ route('admin.testimonials.index') }}"
-                       class="btn btn-light">
-                        Back
-                    </a>
+                        <a href="{{ route('admin.testimonials.index') }}" class="btn btn-light">
+                            Back
+                        </a>
 
-                    <button class="btn btn-primary">
-                        Save
-                    </button>
+                        <button class="btn btn-primary">
+                            Save
+                        </button>
 
-                </div>
+                    </div>
 
-            </form>
+                </form>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
+    <script>
+        function previewImage(event) {
+            if (!event.target.files.length) {
+                return;
+            }
 
-<script>
-function previewImage(event)
-{
-    if (!event.target.files.length) {
-        return;
-    }
+            let reader = new FileReader();
 
-    let reader = new FileReader();
+            reader.onload = function() {
+                let output = document.getElementById('preview-image');
 
-    reader.onload = function()
-    {
-        let output = document.getElementById('preview-image');
+                output.src = reader.result;
+                output.style.display = 'block';
+            }
 
-        output.src = reader.result;
-        output.style.display = 'block';
-    }
-
-    reader.readAsDataURL(event.target.files[0]);
-}
-</script>
+            reader.readAsDataURL(event.target.files[0]);
+        }
+    </script>
 
 @endsection

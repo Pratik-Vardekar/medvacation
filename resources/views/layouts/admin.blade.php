@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sidenav-size="default" data-bs-theme="light" data-menu-color="light" data-topbar-color="light">
 
 <head>
     <meta charset="utf-8" />
@@ -15,45 +15,76 @@
     <link rel="shortcut icon" href="{{ asset('frontend/images/favicon.png') }}" type="image/x-icon">
 
     <link href="{{ asset('admin/assets/plugins/jsvectormap/jsvectormap.min.css') }}" rel="stylesheet" type="text/css" />
+    <script>
+        // Ensure default expanded sidebar instead of collapsed on-hover mode
+        try {
+            var themeCfg = sessionStorage.getItem("__THEME_CONFIG__");
+            if (themeCfg) {
+                var parsed = JSON.parse(themeCfg);
+                if (parsed["sidenav-size"] === "on-hover-active" || parsed["sidenav-size"] === "condensed") {
+                    parsed["sidenav-size"] = "default";
+                    sessionStorage.setItem("__THEME_CONFIG__", JSON.stringify(parsed));
+                }
+            }
+        } catch (e) {}
+    </script>
     <script src="{{ asset('admin/assets/js/config.js') }}"></script>
     <link href="{{ asset('admin/assets/css/vendors.min.css') }}" rel="stylesheet" type="text/css" />
     <link id="app-style" href="{{ asset('admin/assets/css/app.min.css') }}" rel="stylesheet" type="text/css" />
 
     <style>
         :root {
-            --iraaya-red: #cf2030;
-            --iraaya-red-dark: #b71c2a;
-            --iraaya-gold: #b8960b;
-            --iraaya-ink: #20181b;
-            --iraaya-soft: #f8f4f5;
+            --mv-primary: #036584;
+            --mv-primary-dark: #024a61;
+            --mv-secondary: #0dcaf0;
+            --mv-green: #10b981;
+            --mv-ink: #1e293b;
+            --mv-soft: #f4f7f9;
+            --iraaya-red: #036584;
+            --iraaya-red-dark: #024a61;
+            --iraaya-gold: #0dcaf0;
+            --iraaya-ink: #1e293b;
+            --iraaya-soft: #f4f7f9;
         }
 
         body {
-            background-color: var(--iraaya-soft) !important;
+            background-color: var(--mv-soft) !important;
+            color: var(--mv-ink);
         }
 
         .btn-primary,
         .btn-iraaya {
-            background-color: var(--iraaya-red) !important;
-            border-color: var(--iraaya-red) !important;
+            background-color: var(--mv-primary) !important;
+            border-color: var(--mv-primary) !important;
             color: #fff !important;
         }
 
         .btn-primary:hover,
         .btn-iraaya:hover {
-            background-color: var(--iraaya-red-dark) !important;
-            border-color: var(--iraaya-red-dark) !important;
+            background-color: var(--mv-primary-dark) !important;
+            border-color: var(--mv-primary-dark) !important;
+            color: #fff !important;
+        }
+
+        .btn-outline-primary {
+            border-color: var(--mv-primary) !important;
+            color: var(--mv-primary) !important;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--mv-primary) !important;
+            border-color: var(--mv-primary) !important;
             color: #fff !important;
         }
 
         .btn-iraaya-outline {
             background: #fff !important;
-            border: 1px solid var(--iraaya-red) !important;
-            color: var(--iraaya-red) !important;
+            border: 1px solid var(--mv-primary) !important;
+            color: var(--mv-primary) !important;
         }
 
         .btn-iraaya-outline:hover {
-            background: var(--iraaya-red) !important;
+            background: var(--mv-primary) !important;
             color: #fff !important;
         }
 
@@ -70,9 +101,11 @@
             color: #fff !important;
         }
 
+        /* Sidebar Styling */
         .sidenav-menu {
             background: #ffffff !important;
-            border-right: 1px solid #ece4da;
+            border-right: 1px solid #e2e8f0;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
         }
 
         .sidenav-menu .logo-light,
@@ -85,30 +118,30 @@
             justify-content: center !important;
             align-items: center !important;
             width: 100% !important;
-            padding: 0.75rem 0.75rem 0.75rem 0.75rem !important;
+            padding: 1rem 0.75rem !important;
             margin: 0 !important;
             line-height: normal !important;
             position: relative !important;
+            border-bottom: 1px solid #f1f5f9;
         }
 
         .sidenav-menu .iraaya-sidebar-logo-img {
-            height: 80px !important;
+            max-height: 48px !important;
             width: auto !important;
-            max-width: 88% !important;
+            max-width: 85% !important;
             object-fit: contain;
             display: block;
             margin: 0 auto;
         }
 
-        html[data-sidenav-size=condensed] .sidenav-menu .iraaya-sidebar-logo-img,
-        html[data-sidenav-size=on-hover] .sidenav-menu:not(:hover) .iraaya-sidebar-logo-img {
-            height: 36px !important;
-            max-width: 42px !important;
+        html[data-sidenav-size=condensed] .sidenav-menu .iraaya-sidebar-logo-img {
+            max-height: 36px !important;
+            max-width: 36px !important;
         }
 
         .iraaya-sidenav-user {
-            background: var(--iraaya-soft) !important;
-            border: 1px solid #ece4da;
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
             margin: 12px;
             padding: 12px !important;
@@ -117,79 +150,71 @@
         .iraaya-sidenav-user .sidenav-user-name,
         .iraaya-sidenav-user .fs-12,
         .iraaya-sidenav-user .link-reset {
-            color: var(--iraaya-ink) !important;
-        }
-
-        .side-nav>.side-nav-item.active>a,
-        .side-nav>.side-nav-item.active>button {
-            color: var(--iraaya-ink) !important;
-            background-color: #6db4e3 !important;
-        }
-
-        .side-nav .side-nav-link,
-        .side-nav .side-nav-link .menu-text,
-        .side-nav .side-nav-link .menu-icon,
-        .side-nav .side-nav-link .menu-icon i {
-            color: var(--iraaya-ink) !important;
-        }
-
-        .side-nav .side-nav-link:hover,
-        .side-nav>.side-nav-item.active>.side-nav-link,
-        .side-nav .side-nav-link.active {
-            color: var(--iraaya-ink) !important;
-            background: #91e2f3 !important;
-            font-weight: 600;
-        }
-
-        .side-nav .side-nav-link:hover .menu-text,
-        .side-nav .side-nav-link:hover .menu-icon,
-        .side-nav .side-nav-link:hover .menu-icon i,
-        .side-nav>.side-nav-item.active>.side-nav-link .menu-text,
-        .side-nav>.side-nav-item.active>.side-nav-link .menu-icon,
-        .side-nav>.side-nav-item.active>.side-nav-link .menu-icon i,
-        .side-nav .side-nav-link.active .menu-text,
-        .side-nav .side-nav-link.active .menu-icon,
-        .side-nav .side-nav-link.active .menu-icon i {
-            color: var(--iraaya-ink) !important;
+            color: var(--mv-ink) !important;
         }
 
         .side-nav-title {
-            color: black;
+            color: #94a3b8 !important;
+            font-size: 11px !important;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 12px 18px 6px !important;
+        }
+
+        .side-nav .side-nav-link {
+            color: #475569 !important;
+            border-radius: 8px;
+            margin: 2px 10px;
+            padding: 9px 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .side-nav .side-nav-link .menu-icon {
+            font-size: 1.15rem;
+            margin-right: 8px;
+            color: #64748b;
+        }
+
+        .side-nav .side-nav-link:hover {
+            color: var(--mv-primary) !important;
+            background: #f0f9ff !important;
+        }
+
+        .side-nav .side-nav-link:hover .menu-icon {
+            color: var(--mv-primary) !important;
+        }
+
+        .side-nav>.side-nav-item.active>.side-nav-link,
+        .side-nav .side-nav-link.active {
+            color: #ffffff !important;
+            background: linear-gradient(135deg, #036584 0%, #0284c7 100%) !important;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(3, 101, 132, 0.22);
+        }
+
+        .side-nav>.side-nav-item.active>.side-nav-link .menu-icon,
+        .side-nav>.side-nav-item.active>.side-nav-link .menu-icon i,
+        .side-nav>.side-nav-item.active>.side-nav-link .menu-text,
+        .side-nav .side-nav-link.active .menu-icon,
+        .side-nav .side-nav-link.active .menu-icon i,
+        .side-nav .side-nav-link.active .menu-text {
+            color: #ffffff !important;
         }
 
         .sidenav-menu .button-close-offcanvas,
         .sidenav-menu .button-on-hover {
-            color: var(--iraaya-ink) !important;
+            color: var(--mv-ink) !important;
         }
 
-        .iraaya-sidebar-note {
-            margin: 18px 12px 24px;
-            padding: 14px 14px 12px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #fff5f6 0%, #faf7f2 100%);
-            border: 1px solid #ece4da;
-        }
-
-        .iraaya-sidebar-note span {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--iraaya-ink);
-        }
-
-        .iraaya-sidebar-note small {
-            display: block;
-            margin-top: 4px;
-            font-size: 11px;
-            color: #8a817a;
-        }
-
+        /* Topbar Styling */
         .app-topbar {
-            background: linear-gradient(120deg,
-                    #405c67 0%,
-                    #518897 55%,
-                    #73a7b4 100%) !important;
-            border-bottom: 1px solid #0E7490;
+            background: linear-gradient(120deg, #036584 0%, #0891b2 55%, #0ea5e9 100%) !important;
+            border-bottom: 1px solid #0891b2;
             color: #fff !important;
         }
 
@@ -201,26 +226,50 @@
 
         .page-title-head h4,
         .card-header h5 {
-            color: var(--iraaya-ink);
+            color: var(--mv-ink);
         }
 
+        /* Simple Modern Dashboard Cards */
+        .dash-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .dash-card:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .dash-stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        /* Stat Cards */
         .iraaya-stat-card {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(120deg,
-                    #37525c 0%,
-                    #036584 55%,
-                    #56b810 100%);
+            background: linear-gradient(120deg, #024a61 0%, #036584 55%, #0284c7 100%);
             color: #fff !important;
             border: 0;
             border-radius: 1.25rem;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
-            box-shadow: 0 10px 30px rgba(14, 116, 144, 0.20);
+            box-shadow: 0 10px 25px rgba(3, 101, 132, 0.18);
         }
 
         .iraaya-stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 35px rgba(14, 116, 144, 0.30);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px rgba(3, 101, 132, 0.28);
         }
 
         .iraaya-stat-card .stat-icon {
@@ -251,36 +300,27 @@
             background: rgba(255, 255, 255, 0.08);
         }
 
-        .iraaya-stat-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 40px rgba(207, 32, 48, 0.28);
-        }
-
         .iraaya-stat-card.gold {
-            background: linear-gradient(120deg,
-                    #14532D 0%,
-                    #047857 55%,
-                    #34A78A 100%);
-            box-shadow: 0 10px 30px rgba(4, 120, 87, 0.22);
+            background: linear-gradient(120deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%) !important;
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.20);
         }
 
         .iraaya-stat-card.gold:hover {
-            box-shadow: 0 16px 40px rgba(184, 150, 11, 0.28);
+            box-shadow: 0 16px 32px rgba(13, 148, 136, 0.28);
         }
 
         .iraaya-stat-card.green {
-            background: linear-gradient(135deg, #2a6b62 0%, #1f4f48 55%, #163b36 100%);
-            box-shadow: 0 10px 30px rgba(31, 79, 72, 0.22);
+            background: linear-gradient(135deg, #065f46 0%, #059669 55%, #10b981 100%) !important;
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.20);
         }
 
         .iraaya-stat-card.green:hover {
-            box-shadow: 0 16px 40px rgba(31, 79, 72, 0.28);
+            box-shadow: 0 16px 32px rgba(5, 150, 105, 0.28);
         }
 
         .iraaya-stat-card .card-body {
             position: relative;
             z-index: 1;
-            color: #dde2e3 !important;
         }
 
         .iraaya-stat-card h2,
@@ -291,43 +331,22 @@
         }
 
         .iraaya-stat-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.18);
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.20);
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
             backdrop-filter: blur(4px);
+            color: #fff;
         }
 
         .iraaya-stat-card a {
             text-decoration: none;
             color: inherit;
-            display: block;
-            height: 100%;
-        }
-
-        .dashboard-welcome {
-            background: linear-gradient(135deg, #fff 0%, #faf7f2 100%);
-            border: 1px solid #ece4da;
-            border-left: 4px solid var(--iraaya-red);
-        }
-
-        .iraaya-badge-warm {
-            background-color: #f6e8c8 !important;
-            color: #8a6a12 !important;
-        }
-
-        .iraaya-badge-hot {
-            background-color: #fde8eb !important;
-            color: var(--iraaya-red) !important;
-        }
-
-        .breadcrumb-item.active {
-            color: #070707;
         }
 
         .page-title-head {
@@ -341,36 +360,6 @@
             padding-top: 1.25rem;
         }
 
-        .page-title-head .breadcrumb {
-            flex-wrap: wrap;
-        }
-
-        .btn-iraaya,
-        .btn-iraaya-outline {
-            display: inline-flex !important;
-            align-items: center;
-            justify-content: center;
-            animation: none !important;
-            text-transform: none !important;
-            letter-spacing: 0 !important;
-            padding: 0.5rem 1rem !important;
-            border-radius: 8px !important;
-            white-space: nowrap;
-            line-height: 1.2 !important;
-        }
-
-        .btn-admin-icon {
-            width: 36px;
-            height: 36px;
-            min-width: 36px;
-            padding: 0 !important;
-            display: inline-flex !important;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            border-radius: 8px !important;
-        }
-
         .admin-action-btns {
             display: inline-flex;
             align-items: center;
@@ -379,17 +368,9 @@
             flex-wrap: nowrap;
         }
 
-        .admin-alert-bar,
-        .admin-card-header {
-            gap: 0.75rem;
-        }
-
-        .admin-filter-form .form-label {
-            margin-bottom: 0.25rem;
-        }
-
-        .admin-filter-actions .btn {
-            min-width: 120px;
+        /* Fix Table Card Body */
+        .admin-table-card .card-body {
+            background: #ffffff !important;
         }
 
         @media (max-width: 767.98px) {
@@ -398,81 +379,15 @@
                 align-items: flex-start !important;
             }
 
-            .page-title-head .breadcrumb {
-                width: 100%;
-                font-size: 0.875rem;
-            }
-
-            .page-title-head h4 {
-                font-size: 1.25rem;
-            }
-
-            .page-title-head .btn,
-            .page-title-head a.btn {
-                width: 100%;
-            }
-
-            .admin-alert-bar {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-            }
-
-            .admin-alert-bar a {
-                margin-left: 0 !important;
-                width: 100%;
-            }
-
-            .admin-card-header {
-                flex-direction: column !important;
-                align-items: flex-start !important;
-            }
-
-            .admin-card-header a {
-                margin-left: 0 !important;
-            }
-
-            .admin-table th,
-            .admin-table td {
-                font-size: 0.875rem;
-                padding: 0.45rem 0.35rem;
-            }
-
             .content-page>.container-fluid {
                 padding-top: 0.75rem;
                 padding-left: 0.625rem;
                 padding-right: 0.625rem;
             }
 
-            .content-page .container-fluid .container-fluid {
-                padding-left: 0;
-                padding-right: 0;
-            }
-
             .admin-table-card .card-body {
                 padding: 0.5rem 0.35rem;
-                background: #0dcaf0;
-            }
-
-            .admin-table-card .card-header {
-                padding-left: 0.5rem;
-                padding-right: 0.5rem;
-            }
-
-            .table-responsive {
-                margin: 0;
-            }
-
-            .admin-form-actions {
-                flex-direction: column;
-            }
-
-            .admin-form-actions .btn {
-                width: 100%;
-            }
-
-            .admin-filter-actions .btn {
-                width: 100%;
-                min-width: 0;
+                background: #ffffff !important;
             }
         }
     </style>
@@ -506,7 +421,7 @@
                 icon: 'success',
                 title: 'Success',
                 text: @json(session('success')),
-                confirmButtonColor: '#cf2030'
+                confirmButtonColor: '#036584'
             });
         </script>
     @endif

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactEnquiry;
+use App\Models\Feature;
 use App\Models\Newsletter;
 use App\Models\Registration;
 use App\Models\Slider;
@@ -25,6 +26,13 @@ class DashboardController extends Controller
             $recentEnquiries = ContactEnquiry::latest()->take(10)->get();
         } catch (\Throwable $e) {
             // Table might not exist yet
+        }
+
+        // Features & Services count
+        $totalFeatures = 0;
+        try {
+            $totalFeatures = Feature::count();
+        } catch (\Throwable $e) {
         }
 
         // Testimonials count
@@ -73,6 +81,7 @@ class DashboardController extends Controller
             'totalEnquiries'         => $totalEnquiries,
             'thisMonthEnquiries'     => $thisMonthEnquiries,
             'recentEnquiries'        => $recentEnquiries,
+            'totalFeatures'          => $totalFeatures,
             'totalTestimonials'      => $totalTestimonials,
             'totalSliders'           => $totalSliders,
             'totalNewsletters'       => $totalNewsletters,
